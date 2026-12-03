@@ -234,7 +234,7 @@ func (h *AuthHandler) ChangePasswordFirstTime(c *gin.Context) {
 
 	// Validar se o usuário existe e a senha atual está correta
 	result, err := h.authUseCase.Authenticate(username, req.CurrentPassword)
-	if err != nil {
+	if err != nil || result == nil || !result.Success || result.User == nil {
 		c.JSON(http.StatusUnauthorized, gin.H{
 			"success": false,
 			"error":   "Invalid current password",
