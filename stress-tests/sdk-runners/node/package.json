@@ -14,8 +14,8 @@
     "totoggle-node": "file:../../../totoggle_node"
   },
   "devDependencies": {
-    "@types/node": "^22.10.2",
-    "typescript": "^5.7.2",
-    "vitest": "^4.1.11"
+    "@types/node": "^24.19.5",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
   }
 }
