@@ -190,7 +190,7 @@ describe("HistoryScreen", () => {
     await screen.findByText("Deleted toggle payments.card");
 
     const exportButton = screen.getByRole("button", { name: /export csv/i });
-    expect(exportButton).toBeEnabled();
+    await waitFor(() => expect(exportButton).toBeEnabled());
 
     await user.click(exportButton);
 

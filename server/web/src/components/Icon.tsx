@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactElement } from "react";
 
 export type IconName =
   | "toggle"
@@ -54,7 +54,7 @@ interface IconProps {
 // Nota: o protótipo nomeia o glifo de engrenagem "gear" (path idêntico ao nosso "settings") e o
 // de seta-para-baixo "chevdown" (idêntico ao nosso "chevron-down") — só nomes diferentes, mesmo
 // path, sem impacto visual.
-const paths: Record<IconName, JSX.Element> = {
+const paths: Record<IconName, ReactElement> = {
   toggle: (
     <>
       <rect x="2" y="7" width="20" height="10" rx="5" />

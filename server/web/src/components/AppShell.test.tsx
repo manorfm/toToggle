@@ -373,7 +373,7 @@ describe("AppShell", () => {
     renderShell("/applications/app1");
     await screen.findByText("App detail content");
 
-    expect(screen.getByText("Billing Service", { selector: ".nav-label" })).toBeInTheDocument();
+    expect(await screen.findByText("Billing Service", { selector: ".nav-label" })).toBeInTheDocument();
     const togglesLink = screen.getByRole("button", { name: /toggles/i });
     expect(togglesLink).toHaveTextContent("5");
     expect(screen.getByRole("button", { name: /service key/i }).querySelector(".key-active-dot")).toBeInTheDocument();
@@ -385,6 +385,7 @@ describe("AppShell", () => {
 
     renderShell("/applications/app1");
     await screen.findByText("App detail content");
+    await screen.findByText("Billing Service", { selector: ".nav-label" });
 
     const togglesTab = screen.getByRole("button", { name: /toggles/i });
     const keysTab = screen.getByRole("button", { name: /service key/i });
@@ -409,6 +410,7 @@ describe("AppShell", () => {
 
     renderShell("/applications/app1");
     await screen.findByText("App detail content");
+    await screen.findByText("Billing Service", { selector: ".nav-label" });
 
     const activityTab = screen.getByRole("button", { name: /activity/i });
     expect(activityTab).not.toHaveClass("active");
@@ -425,7 +427,7 @@ describe("AppShell", () => {
 
     renderShell("/applications/app1");
     await screen.findByText("App detail content");
-    expect(screen.getByText("Billing Service", { selector: ".nav-label" })).toBeInTheDocument();
+    expect(await screen.findByText("Billing Service", { selector: ".nav-label" })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /^applications$/i }));
 
