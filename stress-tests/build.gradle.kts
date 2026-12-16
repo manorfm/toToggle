@@ -1,7 +1,7 @@
 plugins {
     scala
-    kotlin("jvm") version "2.4.10"
-    id("io.gatling.gradle") version "3.15.1.2"
+    kotlin("jvm") version "2.4.21"
+    id("io.gatling.gradle") version "3.17.0"
 }
 
 repositories {
@@ -19,28 +19,28 @@ kotlin {
 }
 
 dependencies {
-    gatling("io.gatling.highcharts:gatling-charts-highcharts:3.15.1")
-    gatling("io.gatling:gatling-test-framework:3.15.1")
+    gatling("io.gatling.highcharts:gatling-charts-highcharts:3.17.0")
+    gatling("io.gatling:gatling-test-framework:3.17.0")
     
     // JSON processing
-    implementation("com.fasterxml.jackson.core:jackson-core:2.16.1")
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.16.1")
-    implementation("com.fasterxml.jackson.module:jackson-module-scala_2.13:2.16.1")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.16.1")
+    implementation("com.fasterxml.jackson.core:jackson-core:2.23.1")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
+    implementation("com.fasterxml.jackson.module:jackson-module-scala_2.13:2.23.1")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.23.1")
     
     // Add Scala Jackson dependency to Gatling classpath
-    gatling("com.fasterxml.jackson.module:jackson-module-scala_2.13:2.16.1")
+    gatling("com.fasterxml.jackson.module:jackson-module-scala_2.13:2.23.1")
     
     // HTTP client for setup
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
 
     // The Java sidecar executes the real SDK through the local composite build.
     implementation("io.github.manorfm:totoggle_java:1.0.0")
 
-    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
+    testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
-    testImplementation("org.assertj:assertj-core:3.25.3")
+    testImplementation("com.squareup.okhttp3:mockwebserver:5.5.1")
+    testImplementation("org.assertj:assertj-core:3.27.7")
 }
 
 tasks.test {
@@ -48,10 +48,10 @@ tasks.test {
 }
 
 gatling {
-    gatlingVersion = "3.15.1"
+    gatlingVersion = "3.17.0"
     includeMainOutput = true
     includeTestOutput = true
-    scalaVersion = "2.13.12"
+    scalaVersion = "2.13.18"
 }
 
 tasks.register<JavaExec>("setupTestData") {

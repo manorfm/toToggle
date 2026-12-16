@@ -141,11 +141,11 @@ class SpikeTestSimulation extends Simulation {
   ).maxDuration(totalDuration)
 
   // Assertions focused on spike recovery
-  .assertions(
-    global.responseTime.percentile4.lt(5000), // 99th percentile under 5s
-    global.responseTime.mean.lt(1500), // Mean under 1.5s (accounting for spikes)
-    global.successfulRequests.percent.gt(95.0), // 95% success rate
-    details("Normal Toggle Check").responseTime.percentile3.lt(1000), // Normal load should be fast
-    details("Spike Toggle Check").responseTime.percentile3.lt(3000) // Spike load can be slower
+  .slos(
+    slo.requests.responseTime.percentile(99).lt(5000), // 99th percentile under 5s
+    slo.requests.responseTime.mean.lt(1500), // Mean under 1.5s (accounting for spikes)
+    slo.requests.successRatio.gt(95.0), // 95% success rate
+    slo.request("Normal Toggle Check").responseTime.percentile(95).lt(1000), // Normal load should be fast
+    slo.request("Spike Toggle Check").responseTime.percentile(95).lt(3000) // Spike load can be slower
   )
 }

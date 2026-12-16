@@ -112,9 +112,9 @@ class CapacityTestSimulation extends Simulation {
   ).maxDuration((stepDuration.toSeconds * (maxUsers.intValue() - startUsers.intValue()) / stepUsers.intValue() + stableDuration.toSeconds + 60).seconds)
 
   // Flexible assertions that help identify capacity limits
-  .assertions(
-    global.responseTime.percentile3.lt(2000), // 95th percentile under 2s
-    global.responseTime.mean.lt(1000), // Mean under 1s
-    global.successfulRequests.percent.gt(95.0) // 95% success rate
+  .slos(
+    slo.requests.responseTime.percentile(95).lt(2000), // 95th percentile under 2s
+    slo.requests.responseTime.mean.lt(1000), // Mean under 1s
+    slo.requests.successRatio.gt(95.0) // 95% success rate
   )
 }

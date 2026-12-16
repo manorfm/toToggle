@@ -162,7 +162,7 @@ class JavaSdkSidecar(private val config: JavaSdkSidecarConfig) : AutoCloseable {
         if (!isObject || fieldNames().asSequence().any { it !in CONTEXT_FIELDS }) throw InvalidStressRequestException()
         val attributes = get("attributes")?.let { attributeNode ->
             if (!attributeNode.isObject || attributeNode.size() > MAX_ATTRIBUTES) throw InvalidStressRequestException()
-            attributeNode.fields().asSequence().associate { (name, value) ->
+            attributeNode.properties().asSequence().associate { (name, value) ->
                 if (!ATTRIBUTE_NAME.matches(name) || !value.isTextual || value.textValue().length > MAX_CONTEXT_VALUE_LENGTH) {
                     throw InvalidStressRequestException()
                 }

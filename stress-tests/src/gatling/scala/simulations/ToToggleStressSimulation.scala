@@ -220,12 +220,12 @@ class ToToggleStressSimulation extends Simulation {
   ).maxDuration(testDuration + 60.seconds) // Extra time for cleanup
 
   // Assertions for performance validation
-  .assertions(
-    global.responseTime.max.lt(5000),
-    global.responseTime.mean.lt(500),
-    global.responseTime.percentile3.lt(1000), // 95th percentile
-    global.responseTime.percentile4.lt(2000), // 99th percentile
-    global.successfulRequests.percent.gt(99.0), // 99% success rate
-    forAll.failedRequests.count.lt(100) // Max 100 failed requests total
+  .slos(
+    slo.requests.responseTime.max.lt(5000),
+    slo.requests.responseTime.mean.lt(500),
+    slo.requests.responseTime.percentile(95).lt(1000), // 95th percentile
+    slo.requests.responseTime.percentile(99).lt(2000), // 99th percentile
+    slo.requests.successRatio.gt(99.0), // 99% success rate
+    slo.forEachRequest.errorCount.lt(100) // Max 100 failed requests per request
   )
 }

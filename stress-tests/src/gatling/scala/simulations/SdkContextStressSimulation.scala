@@ -56,10 +56,10 @@ class SdkContextStressSimulation extends Simulation {
     sdkScenario("Go").inject(rampUsers(users / 3) during rampUp).protocols(protocol(goBaseUrl)),
     sdkScenario("Node").inject(rampUsers(users / 3) during rampUp).protocols(protocol(nodeBaseUrl)),
     sdkScenario("Java").inject(rampUsers(users - (2 * (users / 3))) during rampUp).protocols(protocol(javaBaseUrl))
-  ).assertions(
-    global.successfulRequests.percent.gt(99.0),
-    global.responseTime.percentile3.lt(p95Limit),
-    global.responseTime.max.lt(p95Limit * 4),
-    forAll.failedRequests.count.is(0)
+  ).slos(
+    slo.requests.successRatio.gt(99.0),
+    slo.requests.responseTime.percentile(95).lt(p95Limit),
+    slo.requests.responseTime.max.lt(p95Limit * 4),
+    slo.forEachRequest.errorCount.is(0)
   )
 }

@@ -361,7 +361,5 @@ object TestDataSetup {
         }
     }
 
-    private fun Response.bodyText(): String = requireNotNull(body?.string()) {
-        "server response body was empty"
-    }
+    private fun Response.bodyText(): String = body.string()
 }

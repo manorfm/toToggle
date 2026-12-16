@@ -72,7 +72,7 @@ class JavaSdkSidecarTest {
 
         httpClient.newCall(request).execute().use { response ->
             assertThat(response.code).isEqualTo(200)
-            assertThat(mapper.readValue<Map<String, Boolean>>(response.body!!.bytes())).isEqualTo(mapOf("active" to true))
+            assertThat(mapper.readValue<Map<String, Boolean>>(response.body.bytes())).isEqualTo(mapOf("active" to true))
         }
     }
 
@@ -85,7 +85,7 @@ class JavaSdkSidecarTest {
             .build()
 
         httpClient.newCall(request).execute().use { response ->
-            val body = response.body!!.string()
+            val body = response.body.string()
             assertThat(response.code).isEqualTo(400)
             assertThat(body).doesNotContain(secret)
             assertThat(body).isEqualTo("{\"error\":\"invalid request\"}")
@@ -100,7 +100,7 @@ class JavaSdkSidecarTest {
 
         httpClient.newCall(request).execute().use { response ->
             assertThat(response.code).isEqualTo(200)
-            assertThat(response.body!!.string()).isEqualTo("{\"status\":\"ok\"}")
+            assertThat(response.body.string()).isEqualTo("{\"status\":\"ok\"}")
         }
     }
 
@@ -164,7 +164,7 @@ class JavaSdkSidecarTest {
             .post(mapper.writeValueAsBytes(mapOf("path" to path, "context" to context)).toRequestBody(JSON))
             .build()
         return httpClient.newCall(request).execute().use { response ->
-            HttpResult(response.code, mapper.readValue(response.body!!.bytes()))
+            HttpResult(response.code, mapper.readValue(response.body.bytes()))
         }
     }
 
