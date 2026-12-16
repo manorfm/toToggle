@@ -79,7 +79,7 @@ class ToToggleClientTest {
         fixture.path("cases").forEach { scenario ->
             contextValues.clear()
             resolverCalls = 0
-            scenario.path("context").fields().forEachRemaining { entry ->
+            scenario.path("context").properties().forEach { entry ->
                 contextValues[entry.key] = entry.value.asText()
             }
 

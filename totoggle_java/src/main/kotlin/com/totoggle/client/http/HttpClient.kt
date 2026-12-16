@@ -78,12 +78,11 @@ class HttpClient(private val config: ToToggleConfig) {
      * Handles the HTTP response and parses it into a ServerResponse.
      */
     private fun handleResponse(response: Response): ToggleFetchResult {
-        logger.debug("Received response: status={}, contentLength={}", response.code, response.body?.contentLength())
+        logger.debug("Received response: status={}, contentLength={}", response.code, response.body.contentLength())
         
         return when (response.code) {
             200 -> {
-                val responseBody = response.body?.string()
-                    ?: throw ParseException("Empty response body")
+                val responseBody = response.body.string()
                 
                 if (responseBody.isBlank()) {
                     throw ParseException("Empty response body")
